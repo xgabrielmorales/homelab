@@ -1,6 +1,6 @@
 services:
   renovate:
-    image: renovate/renovate:44.257.9@sha256:d6b65ff3562dd499240b23d34ef806ec7e5fd2675e4236a027dfb36774f2aa75
+    image: renovate/renovate:45.12.1@sha256:2b85a6298319d2e1261293e00cec9009cbf47915f69828219e7c87c1b861f8ce
     volumes:
       - ./config.js:/usr/src/app/config.js
     environment:

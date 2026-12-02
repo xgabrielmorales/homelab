@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: invidious
-          image: quay.io/invidious/invidious:2026.11.14-23b3baf@sha256:bd58365ed4b7fcbd18655386324a2209c5f8a853555a883254e73ac481477300
+          image: quay.io/invidious/invidious:2026.12.01-f8d2e65@sha256:36d47b13216a6a07b1c716618a69573d30193712521d8db15699b585c0ce497b
           ports:
             - containerPort: 3000
           env:

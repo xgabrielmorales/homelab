@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: companion
-          image: quay.io/invidious/invidious-companion:2026.11.07-f4cdf76@sha256:d63f3c55edf281073c1e3ce23ab528b2d8c7561071a5426e62effd19c39a8748
+          image: quay.io/invidious/invidious-companion:2026.11.27-2476628@sha256:1af9181595a226338ee3133cce04b34af4fd6491de12928496ec4df3067a181a
           ports:
             - containerPort: 8282
           env:
