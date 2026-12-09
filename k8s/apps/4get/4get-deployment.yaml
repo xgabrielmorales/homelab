@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: fourget
-          image: luuul/4get:1.0.66@sha256:379915f12165681641ad39c709b0bf2f125af1fb5103e283bf345734586451ba
+          image: luuul/4get:1.0.68@sha256:b3bfcddd2a067ec72da27ae3aaeee46a3f8572a052aac78fabf8ac8c1f982e6b
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
