@@ -33,18 +33,6 @@ The cluster is [k3s](https://k3s.io/), enabled declaratively using NixOS modules
 is reconciled by [Flux](https://fluxcd.io/), which watches this repo's `trunk` branch. Flux decrypts SOPS secrets using
 the age key.
 
-### Renovate
-
-[Renovate](https://docs.renovatebot.com/) scans the Kubernetes manifests and Flux `HelmRelease`s under
-`k8s/` for outdated images and chart versions, and opens pull requests in Forgejo automatically. It runs
-on demand.
-
-```bash
-cd tools/renovate
-direnv allow
-docker compose run --rm renovate
-```
-
 ## FAQ
 
 <details>

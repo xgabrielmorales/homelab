@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: renovate
+  labels:
+    app: renovate
+spec:
+  schedule: "0 6 * * *"
+  timeZone: America/Bogota
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 0
+      template:
+        metadata:
+          labels:
+            app: renovate
+        spec:
+          restartPolicy: Never
+          nodeSelector:
+            kubernetes.io/hostname: xgm-hm
+          enableServiceLinks: false
+          containers:
+            - name: renovate
+              image: renovate/renovate:45.23.2@sha256:160dba96ab1334b6834bdcb33bea918178b358633d8e127a1aa03c3872640a80
+              env:
+                - name: TZ
+                  value: America/Bogota
+                - name: RENOVATE_CONFIG_FILE
+                  value: /usr/src/app/config.js
+              envFrom:
+                - secretRef:
+                    name: renovate
+              volumeMounts:
+                - name: config
+                  mountPath: /usr/src/app/config.js
+                  subPath: config.js
+              resources:
+                requests:
+                  memory: 512Mi
+                limits:
+                  memory: 1Gi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+                seccompProfile:
+                  type: RuntimeDefault
+          volumes:
+            - name: config
+              configMap:
+                name: renovate-config

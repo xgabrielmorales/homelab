@@ -14,5 +14,6 @@ resources:
   - minecraft
   - speedtest
   - nullboard
+  - renovate
   - technitium
   - wireguard
