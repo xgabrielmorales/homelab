@@ -6,7 +6,6 @@ module.exports = {
   binarySource: 'install',
   onboarding: false,
   requireConfig: 'ignored',
-  dependencyDashboard: true,
   extends: ['group:all'],
   separateMajorMinor: true,
   minimumReleaseAge: '7 days',
