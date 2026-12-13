@@ -8,7 +8,6 @@ resources:
   - dns-updater
   - forgejo
   - homelab-agent
-  - homeassistant
   - invidious
   - media
   - minecraft
