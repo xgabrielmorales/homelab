@@ -19,7 +19,7 @@
 3. **Seed the age key**
 
    ```bash
-   kubectl -n flux-system create secret generic sops-age --from-file=age.agekey=keys.txt
+   kubectl -n flux-system create secret generic sops-age --from-file=pq.agekey=keys.txt
    ```
 
 4. **Start self-management**

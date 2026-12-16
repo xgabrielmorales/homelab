@@ -2,14 +2,15 @@
 
 ## Stack
 
-Servers run [NixOS](https://nixos.org/). NixOS secrets managed with [sops-nix](https://github.com/Mic92/sops-nix).
+Servers run [NixOS](https://nixos.org/). NixOS secrets managed with [sops-nix](https://github.com/Mic92/sops-nix),
+encrypted with a post-quantum [age](https://github.com/FiloSottile/age) key (hybrid ML-KEM-768 + X25519).
 
 | Component          | Technology                                                                                                                                                     |
 | ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | OS                 | [NixOS](https://nixos.org/)                                                                                                                                    |
 | Orchestration      | [Kubernetes](https://kubernetes.io/) ([k3s](https://k3s.io/))                                                                                                  |
 | Reverse Proxy      | [Traefik](https://traefik.io/) (bundled with k3s, auto-discovery via `Ingress`)                                                                                |
-| Secrets            | [Sops](https://github.com/getsops/sops) + [sops-nix](https://github.com/Mic92/sops-nix) + [age](https://github.com/FiloSottile/age)                            |
+| Secrets            | [Sops](https://github.com/getsops/sops) + [sops-nix](https://github.com/Mic92/sops-nix) + [age](https://github.com/FiloSottile/age) (post-quantum)             |
 | Certificates       | [Let's Encrypt](https://letsencrypt.org/) (ACME)                                                                                                               |
 | DNS Challenge      | [Cloudflare](https://www.cloudflare.com/)                                                                                                                      |
 | Observability      | [kube-prometheus-stack](https://github.com/prometheus-community/helm-charts) + [Loki](https://grafana.com/oss/loki/) + [Alloy](https://grafana.com/oss/alloy/) |
@@ -31,7 +32,7 @@ Some of the services I am currently self-hosting:
 
 The cluster is [k3s](https://k3s.io/), enabled declaratively using NixOS modules under `nixos/`. Everything under `k8s/`
 is reconciled by [Flux](https://fluxcd.io/), which watches this repo's `trunk` branch. Flux decrypts SOPS secrets using
-the age key.
+the post-quantum age key.
 
 ## FAQ
 
