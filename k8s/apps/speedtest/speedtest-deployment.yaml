@@ -21,7 +21,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: speedtest
-          image: ghcr.io/henrywhitaker3/speedtest-tracker:v2.10.2@sha256:c0d520710a93e7fe33b4fb92a54ac26e655481b26372e50ae89da587508537c0
+          image: ghcr.io/henrywhitaker3/speedtest-tracker:v2.11.2@sha256:a36e545bdbbadb90d40da8bfeaa872e9804fd43cfa659badef193128309f2794
           ports:
             - containerPort: 8080
           env:
