@@ -90,9 +90,23 @@ spec:
                       key: DB_DATABASE_NAME
               resources:
                 requests:
-                  memory: 512Mi
+                  memory: 1Gi
+                  gpu.intel.com/i915: "1"
                 limits:
-                  memory: 2Gi
+                  memory: 4Gi
+                  gpu.intel.com/i915: "1"
+              probes:
+                liveness: &probes
+                  enabled: true
+                  custom: true
+                  spec:
+                    httpGet:
+                      path: /api/server/ping
+                      port: http
+                    periodSeconds: 10
+                    timeoutSeconds: 5
+                    failureThreshold: 6
+                readiness: *probes
 
     machine-learning:
       controllers:
