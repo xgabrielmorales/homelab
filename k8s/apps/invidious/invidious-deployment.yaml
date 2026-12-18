@@ -19,7 +19,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: invidious
-          image: quay.io/invidious/invidious:2026.12.04-cda55b7@sha256:f6517d34cff8b8ac1b6553058e06f1d6072f7f1a0e39db9dfd5a83977bb67f65
+          image: quay.io/invidious/invidious:2026.12.14-1ee5530@sha256:8b7ebd52a5d879e86d31d46d4e27bcf1e9a7403c15353197e873f35f6b545d12
           ports:
             - containerPort: 3000
           env:
@@ -32,9 +32,9 @@ spec:
                   key: INVIDIOUS_CONFIG
           resources:
             requests:
-              memory: 128Mi
+              memory: 192Mi
             limits:
-              memory: 256Mi
+              memory: 512Mi
           securityContext:
             allowPrivilegeEscalation: false
             capabilities:
