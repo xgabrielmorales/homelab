@@ -12,24 +12,32 @@
       nixpkgs,
       sops-nix,
     }:
+    let
+      mkWorker =
+        hostName:
+        nixpkgs.lib.nixosSystem {
+          specialArgs = {
+            mainUser = "xgm-hw";
+            inherit hostName;
+          };
+          modules = [
+            ./hosts/worker/default.nix
+            ./hosts/worker/${hostName}/default.nix
+            sops-nix.nixosModules.sops
+          ];
+        };
+    in
     {
       nixosConfigurations.xgm-homelab-manager = nixpkgs.lib.nixosSystem {
         specialArgs = {
           mainUser = "xgm-hm";
+          hostName = "xgm-hm";
         };
         modules = [
           ./hosts/manager/default.nix
           sops-nix.nixosModules.sops
         ];
       };
-      nixosConfigurations.xgm-homelab-worker = nixpkgs.lib.nixosSystem {
-        specialArgs = {
-          mainUser = "xgm-hw";
-        };
-        modules = [
-          ./hosts/worker/default.nix
-          sops-nix.nixosModules.sops
-        ];
-      };
+      nixosConfigurations.xgm-hw1 = mkWorker "xgm-hw1";
     };
 }

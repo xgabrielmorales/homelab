@@ -39,7 +39,8 @@ the post-quantum age key.
 <details>
 <summary>What hardware do you use?</summary>
 
-- Mini PC (Intel N150, 16GB RAM)
+- Manager: Mini PC (Intel N150, 16GB RAM)
+- Worker: Recycled Laptop (Intel Core i3-10110U, 8GB RAM)
 
-**Last verified: September 05, 2026**
+**Last verified: December 20, 2026**
 </details>

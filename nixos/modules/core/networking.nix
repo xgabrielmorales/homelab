@@ -1,8 +1,8 @@
-{ mainUser, ... }:
+{ hostName, ... }:
 
 {
   networking = {
-    hostName = mainUser;
+    inherit hostName;
     networkmanager.enable = false;
     useDHCP = true;
     dhcpcd = {

@@ -2,8 +2,6 @@
 
 {
   imports = [
-    /etc/nixos/hardware-configuration.nix
-
     # Core system
     ./firewall.nix
     ../../modules/core/sops.nix
@@ -25,6 +23,4 @@
     ../../modules/services/ssh.nix
     ./k3s.nix
   ];
-
-  system.stateVersion = "25.11";
 }
