@@ -8,11 +8,6 @@ let
   podNetwork = "10.42.0.0/16";
   lanAndVpn = "10.10.10.0/23";
 
-  # VPN clients reach the manager from the wireguard pod, so SSH must also accept the pod network
-  sshSources = [
-    lanAndVpn
-    podNetwork
-  ];
   clusterSources = clusterNodes ++ [ podNetwork ];
 
   acceptFrom =
@@ -27,7 +22,7 @@ in
     allowPing = true;
     logRefusedConnections = true;
     extraCommands = lib.concatStrings [
-      (acceptFrom sshSources "tcp" 22) # SSH
+      (acceptFrom [ lanAndVpn ] "tcp" 22) # SSH
       (acceptFrom clusterSources "tcp" 9100) # prometheus node-exporter (hostNetwork)
       (acceptFrom clusterSources "tcp" 10250) # k3s kubelet
       (acceptFrom clusterSources "udp" 8472) # k3s flannel VXLAN

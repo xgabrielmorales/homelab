@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./wireguard.nix
 
     # Core system
     ./firewall.nix
@@ -28,6 +29,5 @@
     ../../modules/services/ssh.nix
   ];
 
-  boot.kernelModules = [ "wireguard" ];
   system.stateVersion = "25.11";
 }
