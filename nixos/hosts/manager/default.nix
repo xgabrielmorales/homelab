@@ -8,6 +8,7 @@
     ./firewall.nix
     ../../modules/core/sops.nix
     ../../modules/core/boot.nix
+    ../../modules/core/firewall.nix
     ../../modules/core/locale.nix
     ../../modules/core/networking.nix
     ../../modules/core/nix.nix
@@ -18,6 +19,7 @@
     ../../modules/hardware/bluetooth.nix
 
     # System settings
+    ../../modules/system/run0.nix
     ../../modules/system/user.nix
     ../../modules/system/packages.nix
 

@@ -2,10 +2,20 @@ _:
 
 {
   nixpkgs.config.allowUnfree = true;
-  nix.settings.auto-optimise-store = true;
-  nix.settings.trusted-users = [ "root" "@wheel" ];
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+  nix = {
+    channel.enable = false;
+    gc = {
+      automatic = true;
+      dates = "weekly";
+      options = "--delete-older-than 14d";
+    };
+    settings = {
+      allowed-users = [ "@wheel" ];
+      auto-optimise-store = true;
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+    };
+  };
 }

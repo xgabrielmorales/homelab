@@ -8,6 +8,8 @@
 
   services.openssh = {
     enable = true;
+    openFirewall = false;
+    authorizedKeysInHomedir = false;
     settings = {
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;

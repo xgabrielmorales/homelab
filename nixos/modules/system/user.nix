@@ -2,14 +2,6 @@
 
 {
   sops.secrets."users/${mainUser}/password".neededForUsers = true;
-  sops.secrets."users/root/password".neededForUsers = true;
-
-  security.sudo = {
-    configFile = ''
-      # Disable sudo timeout (ask for password every time)
-      Defaults timestamp_timeout=0
-    '';
-  };
 
   users = {
     mutableUsers = false;
@@ -20,9 +12,7 @@
       };
     };
     users = {
-      root = {
-        hashedPasswordFile = config.sops.secrets."users/root/password".path;
-      };
+      root.hashedPassword = "!";
       ${mainUser} = {
         isNormalUser = true;
         home = "/home/${mainUser}";
