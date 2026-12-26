@@ -22,7 +22,7 @@ spec:
           enableServiceLinks: false
           containers:
             - name: renovate
-              image: renovate/renovate:45.42.0@sha256:23c6dcaff71270894d45ed58e37ee5445b23a9d235ec1e7f470319144b074a39
+              image: renovate/renovate:45.43.5@sha256:56a9f35bddccdc57cd512db4c3e6a3a9f93cf2f875e12228c7bfdba41105c98c
               env:
                 - name: TZ
                   value: America/Bogota
