@@ -4,14 +4,8 @@
   networking = {
     inherit hostName;
     networkmanager.enable = false;
-    useDHCP = true;
-    dhcpcd = {
-      extraConfig = ''
-        noipv4ll
-        nohook resolv.conf
-      '';
-      wait = "ipv4";
-    };
+    useDHCP = false;
+    defaultGateway = "10.10.10.1";
     nameservers = [
       "1.1.1.1"
       "8.8.8.8"
