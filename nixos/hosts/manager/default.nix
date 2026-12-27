@@ -3,6 +3,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./kea.nix
     ./wireguard.nix
 
     # Core system
